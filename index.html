@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Shoping - Your Online Shopping Destination</title>
+    
+    <!-- SEO Meta Tags for Google -->
+    <meta name="description" content="Shop amazing products online at Easy Shoping. Discover great deals on quality items with fast delivery and secure payments.">
+    <meta name="keywords" content="online shopping, e-commerce, buy products, easy shoping, best deals, secure payment">
+    <meta name="author" content="Easy Shoping">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags for Social Sharing -->
+    <meta property="og:title" content="Easy Shoping - Your Online Shopping Destination">
+    <meta property="og:description" content="Shop amazing products online with great deals and secure payments">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://easyshoping.com">
+    <meta property="og:image" content="https://easyshoping.com/og-image.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Bubbles Background -->
+    <div class="bubbles" id="bubbles"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-main">
+            <div class="container">
+                <div class="header-main-left">
+                    <h1 class="logo">🛍️ Easy Shoping</h1>
+                </div>
+                <div class="header-main-center">
+                    <div class="search-bar-header">
+                        <input type="text" id="mainSearchInput" placeholder="Search for products, brands and more..." class="main-search-input">
+                        <button class="search-btn-header">
+                            <span>🔍</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="header-main-right">
+                    <button id="cartBtn" class="cart-btn">
+                        <span>🛒</span>
+                        <span class="cart-count">0</span>
+                    </button>
+                    <button id="managerBtn" class="manager-btn">Manager</button>
+                </div>
+            </div>
+        </div>
+            </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <div class="container">
+                <div class="main-layout">
+                    
+                    <!-- Main Content Area -->
+                    <div class="main-content">
+                        <div class="page-header">
+                            <div class="welcome-section">
+                                <h2>Welcome to Easy Shoping! 🛍️</h2>
+                                <p>Your one-stop destination for amazing products and great deals</p>
+                            </div>
+                            <div class="sort-bar">
+                                <span>Sort by:</span>
+                                <select class="sort-select">
+                                    <option>Popularity</option>
+                                    <option>Price -- Low to High</option>
+                                    <option>Price -- High to Low</option>
+                                    <option>Newest First</option>
+                                    <option>Discount</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Loading Animation -->
+                        <div id="loadingSpinner" class="loading-spinner">
+                            <div class="spinner"></div>
+                        </div>
+
+                        <!-- Products Grid -->
+                        <div id="productsGrid" class="products-grid">
+                            <!-- Products will be dynamically added here -->
+                        </div>
+
+                        <!-- Empty State -->
+                        <div id="emptyState" class="empty-state" style="display: none;">
+                            <div class="empty-icon">📦</div>
+                            <h3>No Products Yet</h3>
+                            <p>Products will appear here once added by the manager</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manager Login -->
+        <section id="loginPage" class="page">
+            <div class="container">
+                <div class="auth-card">
+                    <h2>Manager Login</h2>
+                    <p>Enter password to access dashboard</p>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <input type="password" id="passwordInput" placeholder="Enter password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                    <button id="backToHome" class="btn btn-secondary">Back to Home</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manager Dashboard -->
+        <section id="dashboardPage" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2>Manager Dashboard</h2>
+                    <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="add-product-card">
+                        <h3>Add New Product</h3>
+                        <form id="addProductForm">
+                            <div class="form-group">
+                                <label for="productImage">Product Image</label>
+                                <input type="file" id="productImage" accept="image/*" required>
+                                <div id="imagePreview" class="image-preview"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productName">Product Name</label>
+                                <input type="text" id="productName" placeholder="Enter product name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productDescription">Description</label>
+                                <textarea id="productDescription" placeholder="Enter product description" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="productLink">Product Link</label>
+                                <input type="url" id="productLink" placeholder="https://example.com/product" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-text">Add Product</span>
+                                <span class="btn-loading" style="display: none;">Adding...</span>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="products-management">
+                        <h3>Current Products</h3>
+                        <div id="managerProductsList" class="manager-products-list">
+                            <!-- Products list for management -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button id="closeCart" class="close-cart">✕</button>
+            </div>
+            <div class="cart-items">
+                <div class="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Add items to cart to see them here</p>
+                </div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: ₹<span id="cartTotal">0</span></span>
+                </div>
+                <button class="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Share Modal -->
+    <div id="shareModal" class="share-modal">
+        <div class="share-content">
+            <h3>Share Easy Shoping</h3>
+            <div class="share-buttons">
+                <button class="share-btn-google" onclick="shareOnGoogle()">
+                    <span>🌐</span> Google
+                </button>
+                <button class="share-btn-facebook" onclick="shareOnFacebook()">
+                    <span>📘</span> Facebook
+                </button>
+                <button class="share-btn-twitter" onclick="shareOnTwitter()">
+                    <span>🐦</span> Twitter
+                </button>
+                <button class="share-btn-whatsapp" onclick="shareOnWhatsApp()">
+                    <span>💬</span> WhatsApp
+                </button>
+                <button class="share-btn-copy" onclick="copyLink()">
+                    <span>📋</span> Copy Link
+                </button>
+            </div>
+            <button id="closeShare" class="close-share">Close</button>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+        <div class="message-content">
+            <span class="message-icon">✅</span>
+            <span class="message-text">Product added successfully!</span>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <img id="modalImage" src="" alt="Full size product image" class="modal-image">
+            <div class="modal-info">
+                <h3 id="modalProductName"></h3>
+                <p id="modalProductDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-sections">
+                    <div class="footer-section">
+                        <h4>About Us</h4>
+                        <ul>
+                            <li><a href="#">Powered by Abisheck</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Connect with Us</h4>
+                        <div class="social-links">
+                            <a href="#">📘 Facebook</a>
+                            <a href="#">🐦 Twitter</a>
+                            <a href="#">📺 YouTube</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Easy Shoping. All rights reserved.</p>
+                    <div class="payment-methods">
+                        <span>Payment Methods:</span>
+                        <span>💳</span>
+                        <span>📱</span>
+                        <span>💰</span>
+                        <span>🏦</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
